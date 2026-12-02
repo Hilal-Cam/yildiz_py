@@ -1,23 +1,32 @@
-# yildiz_py - ROS 2 Turtlesim Yıldız Çizme Ödevi
+# Yıldız Çizen Kaplumbağa (yildiz_py)
 
-Bu paket, ROS 2 turtlesim simülasyonunda kaplumbağayı (3.0, 3.0) başlangıç konumuna getirip /clear servisi ile ekranı temizledikten sonra 5 köşeli yıldız çizer.
+Bu proje, ROS 2 ortamında TurtleSim simülasyonundaki kaplumbağayı `(3.0, 3.0)` başlangıç konumuna getirip ekranı temizledikten sonra 5 köşeli yıldız çizmesini sağlar.
 
-## Kurulum ve Derleme
+## Özellikler
+
+* `/turtle1/pose` konusundan anlık konum ve açı bilgisi dinlenir (Subscriber).
+* `/turtle1/cmd_vel` konusuna doğrusal ve açısal hız komutları gönderilir (Publisher).
+* Çizime başlamadan önce `/clear` servisi çağrılarak ekran temizlenir (Service Client).
+* Yıldızın kenar uzunluğu `kenar` ROS 2 parametresi (varsayılan: `4.0`) olarak tanımlanmıştır.
+
+## Kurulum ve Çalıştırma Adımları
+
+### 1. Çalışma Alanını Derleme
 
     cd ~/ros2_ws
     colcon build --packages-select yildiz_py
     source install/setup.bash
 
-## Çalıştırma Komutları
-
-1. Turtlesim düğümünü başlatın:
+### 2. Simülasyonu Başlatma (1. Terminal)
 
     ros2 run turtlesim turtlesim_node
 
-2. Yıldız çizme düğümünü çalıştırın (varsayılan kenar = 4.0):
+### 3. Yıldız Çizme Düğümünü Çalıştırma (2. Terminal)
 
     ros2 run yildiz_py yildiz_ciz
 
-3. Farklı kenar uzunluğu parametresi ile çalıştırmak için:
+*(İsteğe bağlı olarak farklı kenar uzunluğu parametresi ile çalıştırmak için: `ros2 run yildiz_py yildiz_ciz --ros-args -p kenar:=5.0`)*
 
-    ros2 run yildiz_py yildiz_ciz --ros-args -p kenar:=5.0
+## Ekran Görüntüsü
+
+<img width="512" height="288" alt="ekran" src="https://github.com/user-attachments/assets/c551f533-a6e5-414b-bf3e-673ad250ddbe" />
